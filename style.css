@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Hind Siliguri', sans-serif; }
+body { background-color: #13141c; color: #e0e0e0; }
+
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; background-color: #1a1c29; border-bottom: 1px solid #2d3047; }
+.logo-section h1 { font-size: 24px; color: #a8b2d1; }
+.logo-section p { font-size: 12px; color: #7b82a0; }
+
+.admin-btn { background-color: transparent; color: #ff6b6b; border: 1px solid #ff6b6b; padding: 8px 15px; border-radius: 20px; cursor: pointer; transition: 0.3s; font-size: 14px; }
+.admin-btn:hover { background-color: #ff6b6b; color: #13141c; }
+
+.container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+
+/* 🌟 ক্লাবের তথ্যের ডিজাইন (আন্ডারলাইন রিমুভ করা হয়েছে) 🌟 */
+.club-info-banner { background: linear-gradient(135deg, #232638 0%, #1a1c29 100%); border: 1px solid #2d3047; border-top: 3px solid #fca311; border-radius: 12px; padding: 25px 20px; text-align: center; margin-bottom: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+.club-name { color: #ffffff; font-size: 32px; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; }
+.club-address { color: #ff4757; font-size: 16px; margin-bottom: 20px; font-weight: bold; }
+.contact-info p { color: #e0e0e0; font-size: 15px; margin-bottom: 10px; }
+
+/* ফোন নম্বরের বাটনের ডিজাইন */
+.phone-numbers { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; }
+.phone-numbers a { 
+    text-decoration: none !important; /* আন্ডারলাইন মোছার জাদুকরী কোড */
+    background-color: transparent; 
+    color: #4cd137; /* সবুজ রঙ */
+    font-size: 18px; 
+    font-weight: bold;
+    padding: 5px 15px;
+    border: 1px solid #4cd137;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+.phone-numbers a:hover { background-color: #4cd137; color: #13141c; }
+
+.notice-board { background-color: #1a1c29; border-radius: 10px; padding: 20px; margin-bottom: 25px; border: 1px solid #2d3047; }
+.notice-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.notice-header h2 { color: #fca311; font-size: 18px; }
+.live-badge { background-color: #ff4757; color: white; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: bold; }
+.notice-list { list-style: none; }
+.notice-list li { padding: 10px 0; border-bottom: 1px solid #2d3047; font-size: 15px; display: flex; justify-content: space-between; }
+.notice-list li:last-child { border-bottom: none; }
+.urgent { color: #ff4757; font-weight: bold; }
+.date { color: #7b82a0; font-size: 13px; }
+
+.controls-section { display: flex; justify-content: space-between; margin-bottom: 25px; gap: 20px; }
+select, input { background-color: #1a1c29; color: white; border: 1px solid #2d3047; padding: 10px 15px; border-radius: 8px; width: 100%; outline: none; font-size: 16px; }
+.dropdown { flex: 1; } .search-box { flex: 2; }
+
+.dashboard-cards { display: flex; flex-direction: column; gap: 20px; }
+.card-row { display: grid; gap: 20px; }
+.top-row { grid-template-columns: repeat(3, 1fr); }
+.bottom-row { grid-template-columns: repeat(2, 1fr); }
+
+.card { background-color: #1a1c29; border: 1px solid #2d3047; border-radius: 12px; padding: 25px 20px; text-align: center; cursor: pointer; transition: transform 0.2s, background-color 0.2s; }
+.card:hover { transform: translateY(-5px); background-color: #232638; }
+.card .icon { font-size: 30px; margin-bottom: 10px; }
+.card h3 { font-size: 18px; margin-bottom: 8px; color: #ffffff; }
+.card p { font-size: 13px; color: #7b82a0; }
+
+.modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); backdrop-filter: blur(5px); }
+.modal-content { background-color: #1a1c29; margin: 10% auto; padding: 20px; border: 1px solid #2d3047; width: 90%; max-width: 600px; border-radius: 12px; position: relative; }
+.close-btn { color: #ff6b6b; float: right; font-size: 28px; font-weight: bold; cursor: pointer; position: absolute; right: 20px; top: 15px; }
+.close-btn:hover { color: white; }
+.table-container { overflow-x: auto; margin-top: 15px; max-height: 400px; }
+table { width: 100%; border-collapse: collapse; color: #e0e0e0; }
+th, td { text-align: left; padding: 12px; border-bottom: 1px solid #2d3047; }
+th { background-color: #232638; color: #a8b2d1; position: sticky; top: 0; }
+tr:hover { background-color: #232638; }
+
+@media (max-width: 768px) {
+    .top-row, .bottom-row { grid-template-columns: 1fr; }
+    .controls-section { flex-direction: column; }
+    .navbar { flex-direction: column; gap: 15px; text-align: center; }
+    .modal-content { margin: 20% auto; }
+}

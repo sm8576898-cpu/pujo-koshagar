@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🪔 সার্বজনীন কোষাগার</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#13141c">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo-section">
+            <h1>🪔 সার্বজনীন কোষাগার</h1>
+            <p>হিসাবপত্র ম্যানেজমেন্ট</p>
+        </div>
+        <div class="login-section">
+            <button class="admin-btn" onclick="window.location.href='admin.html'">পরিচালকদের প্রবেশ 🔒</button>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section class="club-info-banner">
+            <h1 class="club-name" id="display-club-name">ক্লাবের নাম লোড হচ্ছে...</h1>
+            <p class="club-address" id="display-club-address">📍 ঠিকানা লোড হচ্ছে...</p>
+            
+            <div class="contact-info">
+                <p>📞 যেকোনো প্রয়োজনে যোগাযোগ করুন:</p>
+                <div class="phone-numbers" id="display-club-contacts">
+                </div>
+            </div>
+        </section>
+
+        <section class="notice-board">
+            <div class="notice-header">
+                <h2>📌 বিজ্ঞপ্তি বোর্ড</h2>
+                <span class="live-badge">Live</span>
+            </div>
+            <ul class="notice-list" id="notice-list-container"></ul>
+        </section>
+
+        <section class="controls-section">
+            <div class="dropdown">
+                <select id="year-select"></select>
+            </div>
+            <div class="search-box">
+                <input type="text" placeholder="🔍 নাম বা হিসাব খুঁজুন...">
+            </div>
+        </section>
+
+        <div id="message-container"></div>
+
+        <section class="dashboard-cards" id="dashboard-cards">
+            <div class="card" style="background: linear-gradient(135deg, #1a1c29 0%, #232638 100%); border: 2px solid #fca311; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; cursor: default; padding: 25px 30px;">
+                <div style="text-align: left;">
+                    <h2 style="color: #fca311; font-size: 24px; margin-bottom: 5px;">🏛️ বর্তমান কোষাগার (Cash Box)</h2>
+                    <p style="color: #a8b2d1; font-size: 14px;">(সমস্ত আয় থেকে মোট খরচ বাদ দিয়ে)</p>
+                </div>
+                <div>
+                    <h1 id="net-balance" style="color: #4cd137; font-size: 40px; text-shadow: 0 0 10px rgba(76, 209, 55, 0.2);">₹0</h1>
+                </div>
+            </div>
+
+            <div class="card-row top-row">
+                <div class="card" onclick="openModal('mukto', 'মুক্ত হস্তে দান')">
+                    <div class="icon">📝</div><h3>মুক্ত হস্তে দান</h3><h2 id="sum-mukto" style="color: #4cd137;">₹0</h2><p>মোট স্বেচ্ছায় দান</p>
+                </div>
+                <div class="card" onclick="openModal('guest', 'গেস্ট কার্ড বিলি')">
+                    <div class="icon">🎟️</div><h3>গেস্ট কার্ড বিলি</h3><h2 id="sum-guest" style="color: #4cd137;">₹0</h2><p>মোট অতিথি কার্ড</p>
+                </div>
+                <div class="card" onclick="openModal('mathapichu', 'মাথাপিছু চাঁদা')">
+                    <div class="icon">👥</div><h3>মাথাপিছু চাঁদা</h3><h2 id="sum-mathapichu" style="color: #4cd137;">₹0</h2><p>গ্রামের মোট চাঁদা</p>
+                </div>
+            </div>
+            <div class="card-row bottom-row">
+                <!-- 🌟 এখানে ডলারের ইমোজি পাল্টে ₹ করা হয়েছে এবং নাম বদলানো হয়েছে 🌟 -->
+                <div class="card highlight" onclick="openModal('aday', 'আদায়')">
+                    <div class="icon" style="color: #fbc531; font-weight: bold;">₹</div>
+                    <h3>আদায়</h3>
+                    <h2 id="sum-aday" style="color: #fbc531; font-size: 28px;">₹0</h2>
+                    <p>মোট আদায়</p>
+                </div>
+                <div class="card highlight" onclick="openModal('khoroch', 'মোট খরচের হিসাব')">
+                    <div class="icon">📉</div><h3>মোট খরচ</h3><h2 id="sum-khoroch" style="color: #e84118; font-size: 28px;">₹0</h2><p>পুজোর যাবতীয় খরচ</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="data-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title" style="margin-bottom: 15px; color: #fca311;">তালিকা</h2>
+            <div class="table-container">
+                <table id="data-table">
+                    <thead><tr><th>ক্রমিক নং</th><th>নাম / বিবরণ</th><th>তারিখ</th><th>টাকা (₹)</th></tr></thead>
+                    <tbody id="table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
