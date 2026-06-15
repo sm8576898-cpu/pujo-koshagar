@@ -1,0 +1,14 @@
+{
+    "name": "🪔 সার্বজনীন কোষাগার",
+    "short_name": "কোষাগার",
+    "description": "গ্রামের পুজোর যাবতীয় চাঁদা ও খরচের হিসাব",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#13141c",
+    "theme_color": "#13141c",
+    "orientation": "portrait-primary",
+    "icons": [
+        { "src": "icon-192x192.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "icon-512x512.png", "sizes": "512x512", "type": "image/png" }
+    ]
+}
